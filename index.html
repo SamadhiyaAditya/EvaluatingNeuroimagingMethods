@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluating Neuroimaging Methods in Behavioral Addiction Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f6f1;
+  --bg2: #efecea;
+  --ink: #1a1815;
+  --ink2: #4a4844;
+  --ink3: #7a7874;
+  --rule: #dddad4;
+  --white: #ffffff;
+  --fmri: #c0392b;
+  --fmri-l: #fdf0ef;
+  --fmri-m: #f8d3cf;
+  --smri: #1a6b9a;
+  --smri-l: #edf4fa;
+  --smri-m: #c5def0;
+  --pet: #7b4f9e;
+  --pet-l: #f3eefa;
+  --pet-m: #dcc9f0;
+  --eeg: #1e8a5e;
+  --eeg-l: #eaf6f1;
+  --eeg-m: #c0e9d8;
+  --gold: #b8860b;
+  --gold-l: #fdf8ea;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.65; }
+
+/* HERO */
+.hero { background: var(--ink); color: #f8f6f1; padding: 52px 48px 44px; position: relative; overflow: hidden; }
+.hero::after { content: 'BRAIN'; position: absolute; right: -20px; top: -10px; font-family: 'Fraunces', serif; font-size: 180px; font-weight: 700; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none; user-select: none; }
+.hero-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #f0b429; margin-bottom: 14px; }
+.hero h1 { font-family: 'Fraunces', serif; font-size: clamp(26px, 4vw, 48px); font-weight: 600; line-height: 1.08; max-width: 720px; margin-bottom: 18px; }
+.hero h1 em { font-style: italic; color: #b8d8f0; }
+.hero-sub { font-size: 15px; color: #a8a49e; max-width: 640px; line-height: 1.6; margin-bottom: 24px; }
+.hero-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; color: #6a6660; border-top: 1px solid #2a2825; padding-top: 18px; }
+.hero-meta strong { color: #a8a49e; font-weight: 500; }
+
+/* MISSION */
+.mission { background: #f0b429; padding: 24px 48px; display: flex; gap: 16px; align-items: flex-start; }
+.mission-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+.mission-body strong { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5a4200; margin-bottom: 6px; }
+.mission-body p { font-size: 15px; color: #2a1e00; line-height: 1.6; }
+
+/* LAYOUT */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+/* SECTION TITLE */
+.sec-head { padding: 44px 0 24px; border-bottom: 2px solid var(--ink); margin-bottom: 32px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sec-head h2 { font-family: 'Fraunces', serif; font-size: clamp(22px, 3vw, 34px); font-weight: 600; line-height: 1.1; }
+.sec-head .sec-note { font-size: 13px; color: var(--ink3); max-width: 340px; text-align: right; line-height: 1.5; }
+
+/* HOW TO READ */
+.how-to { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 28px; margin-bottom: 36px; display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+.how-step { flex: 1; min-width: 180px; display: flex; gap: 12px; align-items: flex-start; }
+.how-num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: white; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+.how-text strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.how-text span { font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+
+/* METHOD CARDS */
+.methods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 28px; margin-bottom: 48px; }
+.method-card { background: var(--white); border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+.method-header { padding: 22px 26px 18px; display: flex; gap: 16px; align-items: flex-start; border-bottom: 1px solid var(--rule); }
+.method-badge { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; flex-shrink: 0; color: white; }
+.method-header-text { flex: 1; }
+.method-header-text h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; line-height: 1.1; margin-bottom: 4px; }
+.method-header-text .full-name { font-size: 12px; color: var(--ink3); font-weight: 500; }
+.method-header-text .short-desc { font-size: 13px; color: var(--ink2); margin-top: 5px; line-height: 1.5; }
+.method-count-badge { text-align: right; flex-shrink: 0; }
+.method-count-badge .num { font-family: 'Fraunces', serif; font-size: 34px; font-weight: 700; line-height: 1; display: block; }
+.method-count-badge .lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); }
+
+/* WHAT IT MEASURES */
+.method-what { padding: 16px 26px; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.6; color: var(--ink2); }
+.method-what strong { color: var(--ink); }
+
+/* SPECS ROW */
+.method-specs { display: flex; border-bottom: 1px solid var(--rule); }
+.spec-cell { flex: 1; padding: 12px 16px; border-right: 1px solid var(--rule); text-align: center; }
+.spec-cell:last-child { border-right: none; }
+.spec-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 5px; }
+.spec-dots { display: flex; justify-content: center; gap: 4px; margin-bottom: 4px; }
+.dot-f { width: 9px; height: 9px; border-radius: 50%; }
+.dot-on { opacity: 1; }
+.dot-off { opacity: 0.18; }
+.spec-val { font-size: 11px; color: var(--ink2); font-weight: 500; }
+
+/* STRENGTHS / LIMITATIONS */
+.sl-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.sl-col { padding: 18px 22px; }
+.sl-col:first-child { border-right: 1px solid var(--rule); }
+.sl-head { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+.sl-head .icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.icon-s { background: #d4f0e4; color: #1e8a5e; }
+.icon-l { background: #fde8e8; color: #c0392b; }
+.sl-item { display: flex; gap: 8px; margin-bottom: 9px; align-items: flex-start; }
+.sl-bullet { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.sl-item p { font-size: 13px; line-height: 1.55; color: var(--ink); }
+.sl-item p em { font-style: italic; color: var(--ink2); }
+
+/* KEY STUDY */
+.key-study { border-top: 1px solid var(--rule); padding: 16px 22px; display: flex; gap: 12px; align-items: flex-start; }
+.ks-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; flex-shrink: 0; margin-top: 2px; white-space: nowrap; }
+.ks-body strong { font-size: 12.5px; font-weight: 600; display: block; margin-bottom: 3px; }
+.ks-body p { font-size: 12px; color: var(--ink2); line-height: 1.55; }
+
+/* CONTROVERSY NOTE */
+.controversy-note { border-top: 1px solid var(--rule); padding: 14px 22px; background: var(--gold-l); display: flex; gap: 10px; align-items: flex-start; }
+.controversy-note .warn { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.controversy-note p { font-size: 12.5px; line-height: 1.55; color: #3a2a00; }
+.controversy-note p strong { color: var(--ink); }
+
+/* CONTEXT BAND */
+.context-band { background: var(--bg2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 28px 0; margin-bottom: 0; }
+.context-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.ctx-cell { padding: 16px 28px; border-right: 1px solid var(--rule); }
+.ctx-cell:last-child { border-right: none; }
+.ctx-num { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+.ctx-label { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+.ctx-desc { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+/* COMPARE TABLE */
+.compare-section { margin-bottom: 48px; }
+.compare-section h2 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; padding: 36px 0 20px; border-bottom: 2px solid var(--ink); margin-bottom: 24px; }
+.compare-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; font-size: 13.5px; }
+.compare-table th { padding: 13px 16px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); background: var(--bg2); border-bottom: 1px solid var(--rule); }
+.compare-table td { padding: 14px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.55; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: var(--bg); }
+.ct-method { font-weight: 600; font-size: 14px; }
+.ct-sub { font-size: 11.5px; color: var(--ink3); margin-top: 2px; }
+.ct-chip { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 12px; margin: 1px; }
+
+/* CONTROVERSY DEEP DIVE */
+.controversy-section { margin-bottom: 48px; }
+.controversy-section h2 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; padding: 36px 0 20px; border-bottom: 2px solid var(--ink); margin-bottom: 24px; }
+.vs-box { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--white); margin-bottom: 16px; }
+.vs-side { padding: 22px 24px; }
+.vs-side h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.vs-side .author { font-size: 12px; color: var(--ink3); margin-bottom: 12px; }
+.vs-side ul { list-style: none; padding: 0; }
+.vs-side li { font-size: 13px; line-height: 1.55; color: var(--ink2); padding: 5px 0 5px 14px; border-bottom: 1px solid var(--rule); position: relative; }
+.vs-side li::before { content: '—'; position: absolute; left: 0; color: var(--ink3); }
+.vs-side li:last-child { border-bottom: none; }
+.vs-divider { display: flex; align-items: center; justify-content: center; background: var(--ink); color: white; font-family: 'Fraunces', serif; font-size: 16px; font-weight: 600; }
+.verdict-box { background: var(--ink); color: #f8f6f1; border-radius: 8px; padding: 22px 28px; }
+.verdict-box .verdict-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #f0b429; margin-bottom: 8px; }
+.verdict-box p { font-size: 14px; line-height: 1.65; color: #c8c4be; }
+.verdict-box p strong { color: white; }
+
+/* REWARD STAGES */
+.reward-section { margin-bottom: 48px; }
+.reward-section h2 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; padding: 36px 0 20px; border-bottom: 2px solid var(--ink); margin-bottom: 24px; }
+.stages-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 24px; }
+.stage-card { padding: 22px 20px; border-right: 1px solid var(--rule); }
+.stage-card:last-child { border-right: none; }
+.stage-num-badge { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: white; margin-bottom: 12px; }
+.stage-name { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.stage-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
+.stage-body { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.stage-body strong { color: var(--ink); font-weight: 600; }
+
+/* MOLECULES */
+.molecules { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 32px; }
+.mol-card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; }
+.mol-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.mol-role { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.mol-desc { font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+.mol-bar { height: 5px; border-radius: 3px; margin-top: 10px; }
+
+/* FOOTER */
+footer { background: var(--ink); color: #5a5652; padding: 24px 48px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+footer strong { color: #9a9590; }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .hero { padding: 32px 20px; }
+  .mission { padding: 20px; flex-direction: column; }
+  .wrap { padding: 0 16px; }
+  .methods-grid { grid-template-columns: 1fr; }
+  .stages-flow { grid-template-columns: 1fr; }
+  .sl-grid { grid-template-columns: 1fr; }
+  .sl-col:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
+  .vs-box { grid-template-columns: 1fr; }
+  .vs-divider { padding: 10px; }
+  footer { padding: 20px; flex-direction: column; }
+  .context-grid { grid-template-columns: 1fr 1fr; }
+  .ctx-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+  .context-grid .ctx-cell:nth-child(odd) { border-right: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-tag">Group Assignment · Neuroscience of Addiction · Love et al., 2015</div>
+    <h1>Evaluating <em>Neuroimaging Methods</em><br>in Behavioral Addiction Research</h1>
+    <p class="hero-sub">A complete study guide for presenting the strengths and limitations of fMRI, Structural MRI, PET/SPECT, and EEG — in the context of studying internet pornography addiction (IPA). Everything your group needs to understand and present confidently.</p>
+    <div class="hero-meta">
+      <span><strong>Source paper:</strong> Love et al., Behavioural Sciences 2015, Vol. 5, pp. 388–433</span>
+      <span><strong>Your task:</strong> Each group evaluates one neuroimaging method</span>
+      <span><strong>Total brain studies in paper:</strong> 88 across all four methods</span>
+    </div>
+  </div>
+</header>
+
+<!-- MISSION -->
+<div class="mission">
+  <div class="mission-icon">🎯</div>
+  <div class="mission-body">
+    <strong>What your group needs to do</strong>
+    <p>The paper uses four types of brain-imaging studies to argue that internet pornography addiction is neurologically similar to substance addiction. <strong>Pick one imaging method, understand what it actually measures inside the brain, and present its strengths and limitations</strong> — explaining what it tells us about behavioral addiction and where its evidence falls short. This page gives you everything you need.</p>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="context-band">
+  <div class="wrap">
+    <div class="context-grid">
+      <div class="ctx-cell">
+        <div class="ctx-num" style="color:var(--fmri)">44</div>
+        <div class="ctx-label">fMRI Studies</div>
+        <div class="ctx-desc">The largest group — maps brain activity during cue-exposure and craving tasks</div>
+      </div>
+      <div class="ctx-cell">
+        <div class="ctx-num" style="color:var(--smri)">23</div>
+        <div class="ctx-label">Structural MRI</div>
+        <div class="ctx-desc">Maps permanent physical changes in brain structure from heavy pornography use</div>
+      </div>
+      <div class="ctx-cell">
+        <div class="ctx-num" style="color:var(--eeg)">15</div>
+        <div class="ctx-label">EEG Studies</div>
+        <div class="ctx-desc">Captures split-second electrical brain responses to stimuli with millisecond timing</div>
+      </div>
+      <div class="ctx-cell">
+        <div class="ctx-num" style="color:var(--pet)">6</div>
+        <div class="ctx-label">PET / SPECT</div>
+        <div class="ctx-desc">Fewest studies — but the only method that directly measures dopamine receptor levels</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="wrap">
+
+  <div class="sec-head">
+    <h2>Your Method-by-Method Guide</h2>
+    <div class="sec-note">Each card gives you everything: what it measures, its specs, its strongest evidence from the paper, and exactly where it falls short.</div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="how-to">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-text">
+        <strong>Find your method's card below</strong>
+        <span>Each card covers one imaging technology. Scroll to your group's assigned method.</span>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-text">
+        <strong>Read "What it actually measures"</strong>
+        <span>This is the plain-language explanation of what the scanner is detecting — not jargon.</span>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-text">
+        <strong>Use the Strengths &amp; Limitations list</strong>
+        <span>These are your presentation bullets. Each one links directly to IPA findings from the paper.</span>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">4</div>
+      <div class="how-text">
+        <strong>Cite the key study</strong>
+        <span>Each card ends with the most important study from this paper using your method. Mention it by name.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ METHOD CARDS ════ -->
+  <div class="methods-grid">
+
+    <!-- fMRI -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-badge" style="background:var(--fmri)">f</div>
+        <div class="method-header-text">
+          <h3 style="color:var(--fmri)">fMRI</h3>
+          <div class="full-name">Functional Magnetic Resonance Imaging</div>
+          <div class="short-desc">Tracks <strong>where brain activity happens in real time</strong> by detecting changes in blood oxygen levels as you perform a task or view stimuli.</div>
+        </div>
+        <div class="method-count-badge" style="color:var(--fmri)">
+          <span class="num">44</span>
+          <span class="lbl">studies</span>
+        </div>
+      </div>
+
+      <div class="method-what">
+        <strong>What it actually measures:</strong> When a brain region becomes active, it needs more oxygen — blood rushes in. fMRI detects this rush, called the <strong>BOLD signal</strong> (Blood Oxygen Level Dependent). It doesn't measure neurons directly. Instead, it creates a 3D map of which brain regions "lit up" while someone watched pornography, answered a craving question, or tried to suppress a response. Think of it as a <em>heat map of brain activity</em> — showing you where, but with a slight delay.
+      </div>
+
+      <div class="method-specs">
+        <div class="spec-cell">
+          <div class="spec-label">Spatial accuracy</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+          </div>
+          <div class="spec-val">High — mm precision</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Time resolution</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+          </div>
+          <div class="spec-val">Low — 2–6 sec lag</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Cost</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-on" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+          </div>
+          <div class="spec-val">Very expensive</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Radiation risk</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+            <div class="dot-f dot-off" style="background:var(--fmri)"></div>
+          </div>
+          <div class="spec-val">None — completely safe</div>
+        </div>
+      </div>
+
+      <div class="sl-grid">
+        <div class="sl-col">
+          <div class="sl-head" style="color:var(--eeg)"><div class="icon icon-s">✓</div> Strengths</div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Pinpoints exact brain regions.</strong> Researchers can say "the amygdala and ventral striatum activated" — not just "the brain responded."</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Directly matches addiction theory.</strong> Confirmed the same reward circuit (NAcc, PFC, amygdala) fires for pornography cues as for cocaine or alcohol cues.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>No radiation, non-invasive.</strong> Safe to repeat on the same subject, enabling longitudinal studies and treatment tracking.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Whole-brain view at once.</strong> Scans the entire brain simultaneously — doesn't miss unexpected activation elsewhere.</p></div>
+        </div>
+        <div class="sl-col">
+          <div class="sl-head" style="color:var(--fmri)"><div class="icon icon-l">✗</div> Limitations</div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Measures blood flow, not neurons directly.</strong> The BOLD signal is a proxy — it lags 2–6 seconds behind actual neural firing.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Artificial conditions.</strong> Watching clips inside a loud, narrow scanner is nothing like real-world pornography use. <em>Results may not reflect everyday behaviour.</em></p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Study design heavily shapes results.</strong> Voon et al. used 9-second video clips; Prause used 1-second still images — and got contradictory outcomes.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Expensive and rare.</strong> Few hospitals have research-grade fMRI scanners — restricting sample sizes and geographic diversity.</p></div>
+        </div>
+      </div>
+
+      <div class="key-study">
+        <div class="ks-tag" style="background:var(--fmri-m); color:var(--fmri)">Key Study</div>
+        <div class="ks-body">
+          <strong>Voon et al. (2014) — Cambridge University — The landmark fMRI study on IPA</strong>
+          <p>Men with compulsive sexual behaviour (CSB) showed <strong>elevated activation in the amygdala, dACC, and ventral striatum</strong> when viewing sexual videos — identical to the network fired by drug cues in addicts. Also found 60% of subjects (avg. age 25) reported erectile difficulty with real partners but not with internet pornography — a sign of desensitization / tolerance.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRUCTURAL MRI -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-badge" style="background:var(--smri)">S</div>
+        <div class="method-header-text">
+          <h3 style="color:var(--smri)">Structural MRI</h3>
+          <div class="full-name">Structural Magnetic Resonance Imaging</div>
+          <div class="short-desc">Creates a high-resolution <strong>anatomical photograph of the brain</strong> — measuring the physical size and density of grey matter and white matter tracts.</div>
+        </div>
+        <div class="method-count-badge" style="color:var(--smri)">
+          <span class="num">23</span>
+          <span class="lbl">studies</span>
+        </div>
+      </div>
+
+      <div class="method-what">
+        <strong>What it actually measures:</strong> Unlike fMRI, structural MRI is <strong>not measuring activity</strong> — it's measuring <em>physical structure</em>. It can detect whether a brain region has shrunk (less grey matter volume), whether nerve pathways are intact (white matter integrity), or whether the brain's outer layer has thinned. These are <strong>lasting changes</strong> — the physical footprint that years of heavy use leave behind. Think of it as a before/after photograph of the brain's architecture.
+      </div>
+
+      <div class="method-specs">
+        <div class="spec-cell">
+          <div class="spec-label">Spatial accuracy</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--smri)"></div>
+            <div class="dot-f dot-on" style="background:var(--smri)"></div>
+            <div class="dot-f dot-on" style="background:var(--smri)"></div>
+            <div class="dot-f dot-on" style="background:var(--smri)"></div>
+            <div class="dot-f dot-on" style="background:var(--smri)"></div>
+          </div>
+          <div class="spec-val">Highest — sub-mm</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Time resolution</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+          </div>
+          <div class="spec-val">None — static snapshot</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Cost</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--smri)"></div>
+            <div class="dot-f dot-on" style="background:var(--smri)"></div>
+            <div class="dot-f dot-on" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+          </div>
+          <div class="spec-val">High but less than fMRI</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Radiation risk</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+            <div class="dot-f dot-off" style="background:var(--smri)"></div>
+          </div>
+          <div class="spec-val">None — safe</div>
+        </div>
+      </div>
+
+      <div class="sl-grid">
+        <div class="sl-col">
+          <div class="sl-head" style="color:var(--eeg)"><div class="icon icon-s">✓</div> Strengths</div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Reveals lasting neuroplastic damage.</strong> Finds physical brain changes that outlast any single viewing session — proof that heavy use reshapes the brain over time.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Best spatial resolution of all methods.</strong> Millimetre-level accuracy — can distinguish individual sub-regions within the caudate, putamen, or prefrontal cortex.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Matches substance addiction findings.</strong> Striatal grey matter changes are also found in cocaine and alcohol addiction — supporting the same brain pathway.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>No task required.</strong> Subjects just lie still — no cognitive performance is needed, removing performance anxiety as a confound.</p></div>
+        </div>
+        <div class="sl-col">
+          <div class="sl-head" style="color:var(--fmri)"><div class="icon icon-l">✗</div> Limitations</div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Cannot prove causality.</strong> Did pornography shrink the caudate — or did people with smaller caudates seek more pornography? A single scan cannot tell us.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>No real-time activity.</strong> Shows anatomy only — cannot capture what happens during cravings or active viewing sessions.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Needs longitudinal design to confirm change.</strong> Comparing addicts to controls cross-sectionally cannot prove change happened <em>because of</em> heavy use.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Expensive specialist analysis.</strong> Voxel-based morphometry requires advanced statistical software and neuroimaging expertise not available everywhere.</p></div>
+        </div>
+      </div>
+
+      <div class="key-study">
+        <div class="ks-tag" style="background:var(--smri-m); color:var(--smri)">Key Study</div>
+        <div class="ks-body">
+          <strong>Kühn &amp; Gallinat (2014) — 64 healthy male subjects</strong>
+          <p>More hours per week of pornography correlated with <strong>lower grey matter volume in the right caudate nucleus</strong> and reduced connectivity between the caudate and left DLPFC (executive control). The authors suggested this reflects tolerance via desensitization. Crucially, the same caudate-DLPFC disruption is found in <strong>heroin addiction</strong> — placing IPA on the same neurological map as substance use disorders.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PET/SPECT -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-badge" style="background:var(--pet)">P</div>
+        <div class="method-header-text">
+          <h3 style="color:var(--pet)">PET &amp; SPECT</h3>
+          <div class="full-name">Positron Emission Tomography / Single Photon Emission Computed Tomography</div>
+          <div class="short-desc"><strong>The only method that directly measures neurotransmitters</strong> — injecting a radioactive tracer to count dopamine receptors and visualise brain metabolism.</div>
+        </div>
+        <div class="method-count-badge" style="color:var(--pet)">
+          <span class="num">6</span>
+          <span class="lbl">studies</span>
+        </div>
+      </div>
+
+      <div class="method-what">
+        <strong>What it actually measures:</strong> A tiny radioactive substance (tracer) is injected into the bloodstream. It binds to specific receptors in the brain — mainly <strong>dopamine D2 receptors</strong>. The scanner detects the radiation emitted and maps where and how densely those receptors exist. This is uniquely powerful: fMRI shows where blood flows; PET/SPECT shows <em>how many dopamine receptors a person actually has</em> — the molecular heart of the addiction argument.
+      </div>
+
+      <div class="method-specs">
+        <div class="spec-cell">
+          <div class="spec-label">Spatial accuracy</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-off" style="background:var(--pet)"></div>
+            <div class="dot-f dot-off" style="background:var(--pet)"></div>
+          </div>
+          <div class="spec-val">Moderate — cm precision</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Time resolution</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-off" style="background:var(--pet)"></div>
+            <div class="dot-f dot-off" style="background:var(--pet)"></div>
+            <div class="dot-f dot-off" style="background:var(--pet)"></div>
+            <div class="dot-f dot-off" style="background:var(--pet)"></div>
+          </div>
+          <div class="spec-val">Very poor — minutes</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Cost</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+          </div>
+          <div class="spec-val">Highest of all methods</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Radiation risk</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-on" style="background:var(--pet)"></div>
+            <div class="dot-f dot-off" style="background:var(--pet)"></div>
+            <div class="dot-f dot-off" style="background:var(--pet)"></div>
+          </div>
+          <div class="spec-val">Yes — radiotracer injection</div>
+        </div>
+      </div>
+
+      <div class="sl-grid">
+        <div class="sl-col">
+          <div class="sl-head" style="color:var(--eeg)"><div class="icon icon-s">✓</div> Strengths</div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Gold standard for neurochemistry.</strong> The only method that directly counts dopamine D2 receptors — the core molecular evidence the addiction model is built on.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Directly parallels substance addiction.</strong> Reduced D2 receptors in IA subjects mirrors findings in cocaine, alcohol, and meth addiction — near-identical molecular signature.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Confirms Reward Deficiency Syndrome.</strong> Fewer D2 receptors = hypodopaminergic brain = explains why addicts need more and more stimulation for diminishing reward.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Measures metabolic activity.</strong> PET can also map glucose metabolism — showing how different brain regions are over- or under-active in addicts vs. controls.</p></div>
+        </div>
+        <div class="sl-col">
+          <div class="sl-head" style="color:var(--fmri)"><div class="icon icon-l">✗</div> Limitations</div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Radioactive tracer = ethical concerns.</strong> Injecting radiation raises significant consent and safety issues — especially for repeat studies, adolescents, or vulnerable populations.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Only 6 studies in this paper.</strong> Cost and ethical barriers severely limit how much research is possible — by far the smallest group.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Cannot study real-time cue-reactivity.</strong> Each scan takes many minutes — far too slow to capture moment-to-moment neural responses to pornographic stimuli.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Very rare, extremely expensive equipment.</strong> Only a handful of clinical centres worldwide have suitable scanners — restricting sample diversity and replication.</p></div>
+        </div>
+      </div>
+
+      <div class="key-study">
+        <div class="ks-tag" style="background:var(--pet-m); color:var(--pet)">Key Study</div>
+        <div class="ks-body">
+          <strong>Kim et al. (2011) — Striatal dopamine D2 receptor SPECT study</strong>
+          <p>Internet-addicted subjects showed <strong>significantly fewer striatal dopamine D2 receptors</strong> than healthy controls. This exact finding — reduced D2 receptors — has been documented in cocaine, alcohol, heroin, and methamphetamine addiction. It is the most direct molecular evidence in the paper linking internet addiction to the same biological substrate as substance use disorders.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EEG -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-badge" style="background:var(--eeg)">E</div>
+        <div class="method-header-text">
+          <h3 style="color:var(--eeg)">EEG + ERPs</h3>
+          <div class="full-name">Electroencephalography + Event-Related Potentials</div>
+          <div class="short-desc">Detects <strong>electrical brain waves with millisecond precision</strong> — capturing how fast and how strongly the brain reacts to specific stimuli like pornographic images.</div>
+        </div>
+        <div class="method-count-badge" style="color:var(--eeg)">
+          <span class="num">15</span>
+          <span class="lbl">studies</span>
+        </div>
+      </div>
+
+      <div class="method-what">
+        <strong>What it actually measures:</strong> Electrodes on the scalp pick up tiny electrical signals from millions of neurons firing together. In addiction research, the key measure is <strong>Event-Related Potentials (ERPs)</strong> — specific voltage peaks triggered by viewing stimuli. The main ERPs used: <strong>P300</strong> (attention and memory), <strong>N2</strong> (impulse control), <strong>LPP</strong> (emotional salience), and <strong>ERN</strong> (error monitoring). Think of it as measuring how loudly and how quickly the brain "shouts" in response to a stimulus.
+      </div>
+
+      <div class="method-specs">
+        <div class="spec-cell">
+          <div class="spec-label">Spatial accuracy</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+          </div>
+          <div class="spec-val">Low — scalp-level only</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Time resolution</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-on" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-on" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-on" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-on" style="background:var(--eeg)"></div>
+          </div>
+          <div class="spec-val">Best — milliseconds</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Cost</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-on" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+          </div>
+          <div class="spec-val">Lowest — most accessible</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-label">Radiation risk</div>
+          <div class="spec-dots">
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+            <div class="dot-f dot-off" style="background:var(--eeg)"></div>
+          </div>
+          <div class="spec-val">None — completely safe</div>
+        </div>
+      </div>
+
+      <div class="sl-grid">
+        <div class="sl-col">
+          <div class="sl-head" style="color:var(--eeg)"><div class="icon icon-s">✓</div> Strengths</div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Millisecond timing.</strong> Detects brain response to a pornographic cue within 300 ms — far too fast for fMRI to capture. Perfect for studying the first moment of cue-reactivity.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>Cheapest and most accessible.</strong> Can be used in more labs with larger samples. The paper cites treatment studies showing P300 normalization after CBT — only possible because EEG is repeatable.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>P300 reductions match substance addiction.</strong> Reduced P300 in IA subjects mirrors alcoholics, cocaine users, and pathological gamblers — a consistent cross-disorder pattern.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--eeg)"></div><p><strong>More natural testing environment.</strong> Subjects sit in a chair — less stressful than an fMRI scanner, potentially more ecologically valid.</p></div>
+        </div>
+        <div class="sl-col">
+          <div class="sl-head" style="color:var(--fmri)"><div class="icon icon-l">✗</div> Limitations</div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Cannot localize brain regions.</strong> Tells you a response happened — not <em>where</em> in the brain. You cannot say "the amygdala fired" from scalp EEG alone.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Cannot distinguish desire from compulsion.</strong> A large P300 to pornography could mean strongly desired OR addicted. EEG cannot tell the difference — the Steele et al. controversy was entirely about this.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Contaminated by movement artefacts.</strong> Blinking, swallowing, or moving produces signals that distort ERP waveforms and require careful technical filtering.</p></div>
+          <div class="sl-item"><div class="sl-bullet" style="background:var(--fmri)"></div><p><strong>Most disputed findings in the paper.</strong> The Steele vs. Voon controversy shows how the same EEG data can support opposite conclusions depending on study design and interpretation.</p></div>
+        </div>
+      </div>
+
+      <div class="controversy-note">
+        <div class="warn">⚠️</div>
+        <p><strong>EEG controversy you must know for your presentation:</strong> Steele et al. (2013) found smaller P300 amplitudes in frequent pornography viewers and called it "high desire, not disorder." Voon et al. (2014) reanalysed the same finding and said it proves the addiction model via habituation. The paper also critiques Steele's methodology: mixed-sex subjects, no control group, unvalidated questionnaires, no screening for other addictions. Same data — opposite conclusions — entirely because of study design differences.</p>
+      </div>
+
+      <div class="key-study">
+        <div class="ks-tag" style="background:var(--eeg-m); color:var(--eeg)">Key Study</div>
+        <div class="ks-body">
+          <strong>Yu et al. (2009) + Ge et al. (2011) — P300 in internet addiction subjects</strong>
+          <p>Yu et al. found <strong>reduced P300 amplitudes and increased P300 latency</strong> in internet-addicted subjects compared to controls — mirroring findings in substance abusers. Then Ge et al. showed these P300 abnormalities <strong>returned to normal after 3 months of CBT therapy</strong>. This is significant: it means the brain changes are a consequence of addiction that can be reversed — and EEG can measure that recovery, which expensive scanning methods cannot easily do.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /methods-grid -->
+
+  <!-- HEAD-TO-HEAD TABLE -->
+  <div class="compare-section">
+    <h2>Side-by-Side Comparison of All Four Methods</h2>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:120px">Method</th>
+          <th>What it actually measures</th>
+          <th>Best suited for in IPA research</th>
+          <th>Biggest weakness for IPA research</th>
+          <th style="width:90px">Studies cited</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="ct-method" style="color:var(--fmri)">fMRI</div>
+            <div class="ct-sub">Blood oxygen (BOLD)</div>
+          </td>
+          <td>Which brain regions activate during pornography viewing or craving tasks — a real-time activity map</td>
+          <td>Mapping the reward circuit (NAcc, PFC, amygdala) during cue-reactivity; showing which regions addicts and non-addicts use differently</td>
+          <td>2–6 second delay misses earliest neural response; artificial scanner environment doesn't reflect real-world use</td>
+          <td><span class="ct-chip" style="background:var(--fmri-m); color:var(--fmri)">44 studies</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ct-method" style="color:var(--smri)">Structural MRI</div>
+            <div class="ct-sub">Brain anatomy</div>
+          </td>
+          <td>Grey matter volume, white matter integrity, and cortical thickness — the lasting physical footprint of addiction</td>
+          <td>Evidence that heavy pornography use physically reshapes brain structure over time; maps permanent neuroplastic damage</td>
+          <td>Cannot prove causality — can't tell whether structure changed because of use, or users had different brains to begin with</td>
+          <td><span class="ct-chip" style="background:var(--smri-m); color:var(--smri)">23 studies</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ct-method" style="color:var(--pet)">PET / SPECT</div>
+            <div class="ct-sub">Radiotracer binding</div>
+          </td>
+          <td>Dopamine D2 receptor density; striatal dopamine transporter levels; glucose metabolism in brain regions</td>
+          <td>The most direct molecular confirmation of dopamine system dysregulation — connects IPA directly to substance addiction neurochemistry</td>
+          <td>Radiation exposure limits ethical approval; too slow for real-time cue studies; most expensive, rarest equipment</td>
+          <td><span class="ct-chip" style="background:var(--pet-m); color:var(--pet)">6 studies</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ct-method" style="color:var(--eeg)">EEG / ERPs</div>
+            <div class="ct-sub">Electrical brain waves</div>
+          </td>
+          <td>Millisecond-level neural responses (P300, N2, LPP, ERN) to pornographic and neutral stimuli presented as tasks</td>
+          <td>Timing of cue-reactivity; tracking cognitive recovery with repeated measures; longitudinal treatment studies (CBT normalizes P300)</td>
+          <td>Cannot localize brain regions; cannot distinguish craving from desire; IPA findings heavily disputed (Steele vs. Voon)</td>
+          <td><span class="ct-chip" style="background:var(--eeg-m); color:var(--eeg)">15 studies</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CONTROVERSY SECTION -->
+  <div class="controversy-section">
+    <h2>The Key Scientific Debate All Groups Should Know</h2>
+    <p style="font-size:14px; color:var(--ink2); max-width:700px; margin-bottom:24px; line-height:1.65;">This is the most important methodological controversy in the paper. It shows why how you design a study matters as much as what technology you use — and it directly applies to EEG, but the lesson applies to every method.</p>
+
+    <div class="vs-box">
+      <div class="vs-side" style="background:var(--fmri-l)">
+        <h4 style="color:var(--fmri)">Steele et al. (2013)</h4>
+        <div class="author">Used EEG — claimed to refute the addiction model</div>
+        <ul>
+          <li>Found smaller P300 amplitudes in frequent pornography viewers</li>
+          <li>Concluded: "high sexual desire, not disorder" — pornography is just strongly wanted</li>
+          <li>Used a mixed male/female subject pool including 7 non-heterosexuals</li>
+          <li>Did not screen subjects for other addictions or mood disorders</li>
+          <li>Used questionnaires not validated for internet pornography addiction</li>
+          <li>Had no independent control group; could not rule out confounds</li>
+        </ul>
+      </div>
+      <div class="vs-divider">VS</div>
+      <div class="vs-side" style="background:var(--smri-l)">
+        <h4 style="color:var(--smri)">Voon et al. (2014) + Paper's critique</h4>
+        <div class="author">Used fMRI — defended the addiction model using Steele's own data</div>
+        <ul>
+          <li>Higher P300 to sexual vs. neutral images actually supports incentive-salience theory of addiction</li>
+          <li>Smaller LPP/P300 in heavy viewers = habituation = tolerance — a core feature of any addiction</li>
+          <li>Steele's mixed-sex pool is invalid for cue-reactivity — males and females respond very differently to identical visual sexual stimuli</li>
+          <li>EEG physically cannot distinguish "high desire" from "compulsion" — Steele's conclusion exceeds what the data can show</li>
+          <li>Hilton (2014) noted: Steele's P300 finding that desire correlates negatively with partner sex actually contradicts the "high desire" interpretation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="verdict-box">
+      <div class="verdict-tag">Why this matters for your presentation</div>
+      <p>This debate is a perfect example of why <strong>methodology matters as much as technology</strong>. Two studies using EEG with similar stimuli reached <strong>opposite conclusions</strong> — not because the brain works differently, but because of who was selected as subjects, which questionnaires were used, and how the same numbers were interpreted. <strong>When evaluating any neuroimaging method, always ask:</strong> Was the study design rigorous? Were subjects homogeneous enough? Were the questionnaires validated? Was there a proper control group? The technology itself is only half the story.</p>
+    </div>
+  </div>
+
+  <!-- REWARD SYSTEM CONTEXT -->
+  <div class="reward-section">
+    <h2>Background: The Addiction Cycle Your Evidence Is Proving</h2>
+    <p style="font-size:14px; color:var(--ink2); max-width:700px; margin-bottom:28px; line-height:1.65;">All four imaging methods are used to provide evidence for one of these three stages of addiction. Knowing which stage your method best captures will make your presentation more focused and convincing.</p>
+
+    <div class="stages-flow">
+      <div class="stage-card" style="background:#fef9f9">
+        <div class="stage-num-badge" style="background:var(--fmri)">1</div>
+        <div class="stage-name" style="color:var(--fmri)">Stage One</div>
+        <div class="stage-title">Binge &amp; Intoxication</div>
+        <div class="stage-body"><strong>Dopamine floods the nucleus accumbens (NAcc).</strong> Positive reinforcement kicks in — the brain starts learning that pornography = reward. CREB rises; dynorphin dampens the system. Tolerance begins building.<br><br>📡 <em>Best captured by: fMRI (reward circuit activation) and PET/SPECT (D2 receptor counts declining over time).</em></div>
+      </div>
+      <div class="stage-card" style="background:#f5f8fb">
+        <div class="stage-num-badge" style="background:var(--smri)">2</div>
+        <div class="stage-name" style="color:var(--smri)">Stage Two</div>
+        <div class="stage-title">Withdrawal &amp; Negative Affect</div>
+        <div class="stage-body"><strong>Dopamine levels drop.</strong> The extended amygdala activates — anxiety, dysphoria, and irritability emerge. The person uses pornography now not for pleasure, but to escape discomfort. Behaviour shifts from impulsive to <strong>compulsive.</strong><br><br>📡 <em>Best captured by: fMRI (amygdala activation) and EEG (blunted reward response / reduced P300).</em></div>
+      </div>
+      <div class="stage-card" style="background:#f5fbf7">
+        <div class="stage-num-badge" style="background:var(--eeg)">3</div>
+        <div class="stage-name" style="color:var(--eeg)">Stage Three</div>
+        <div class="stage-title">Preoccupation &amp; Craving</div>
+        <div class="stage-body"><strong>Prefrontal cortex is impaired.</strong> The I-RISA model: heightened cue salience + weakened inhibitory control = compulsive relapse despite knowing the consequences. DeltaFosB accumulates as the "molecular switch for addiction."<br><br>📡 <em>Best captured by: Structural MRI (grey matter loss in PFC and caudate) and EEG (executive function deficits, reduced ERN/N2).</em></div>
+      </div>
+    </div>
+
+    <div class="molecules">
+      <div class="mol-card">
+        <div class="mol-name">Dopamine</div>
+        <div class="mol-role" style="color:var(--fmri)">Primary reward signal</div>
+        <div class="mol-desc">Floods the NAcc during pornography viewing. Over time, D2 receptors downregulate — requiring more stimulation for the same reward. PET/SPECT is the only method that directly counts this receptor loss.</div>
+        <div class="mol-bar" style="width:90%; background:var(--fmri)"></div>
+      </div>
+      <div class="mol-card">
+        <div class="mol-name">DeltaFosB</div>
+        <div class="mol-role" style="color:var(--smri)">Molecular switch for addiction</div>
+        <div class="mol-desc">Builds slowly and persists for weeks to months. Pitchers et al. (2013) showed repeated sexual behaviour elevated DeltaFosB in rodent NAcc at levels comparable to drugs of abuse — confirming natural rewards use the same addiction pathway.</div>
+        <div class="mol-bar" style="width:75%; background:var(--smri)"></div>
+      </div>
+      <div class="mol-card">
+        <div class="mol-name">CREB</div>
+        <div class="mol-role" style="color:var(--pet)">Tolerance mediator</div>
+        <div class="mol-desc">Released in response to dopamine flooding. Triggers dynorphin, which dampens the reward system. The molecular basis of tolerance — explaining why addicts need more stimulation to feel the same reward over time.</div>
+        <div class="mol-bar" style="width:60%; background:var(--pet)"></div>
+      </div>
+      <div class="mol-card">
+        <div class="mol-name">Glutamate</div>
+        <div class="mol-role" style="color:var(--eeg)">Learning &amp; memory pathway</div>
+        <div class="mol-desc">Increased dopamine sensitizes glutamate receptors, strengthening the learning associations that bind pornographic cues to craving. This is why cue-induced reinstatement (seeing a trigger and relapsing) is so powerful.</div>
+        <div class="mol-bar" style="width:50%; background:var(--eeg)"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <span><strong>Source paper:</strong> Love, T.; Laier, C.; Brand, M.; Hatch, L.; Hajela, R. Neuroscience of Internet Pornography Addiction: A Review and Update. <em>Behav. Sci.</em> 2015, 5, 388–433. doi:10.3390/bs5030388</span>
+  <span>Open access · CC BY 4.0 · Study guide for group presentation assignment</span>
+</footer>
+
+</body>
+</html>
